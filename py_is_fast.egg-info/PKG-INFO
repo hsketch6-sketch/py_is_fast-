@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: py_is_fast
+Version: 0.1.0
+Summary: py is fast - Pure C++ simdjson boosted ultra-speed JSON parser
+Requires-Python: >=3.7
