@@ -17,7 +17,7 @@ if _dll_path and os.path.exists(_dll_path):
     except Exception: pass  
 def loads(s, *args, **kwargs): return json.loads(s, *args, **kwargs)  
 def dumps(obj, *args, **kwargs): return json.dumps(obj, *args, **kwargs)  
-def fast_loads_batch_sum(single_json: str, total_iterations: int, chunk_size: int = 1_000_000) - 
+def fast_loads_batch_sum(single_json: str, total_iterations: int, chunk_size: int = 1_000_000):
     if not _engine_available:  
         py_sum = 0.0  
         for _ in range(total_iterations): py_sum += json.loads(single_json)["value"]  
@@ -25,12 +25,12 @@ def fast_loads_batch_sum(single_json: str, total_iterations: int, chunk_size: in
     cpp_sum = 0.0  
     loops = total_iterations // chunk_size  
     remainder = total_iterations % chunk_size  
-    if loops  
+    if loops:
         chunk_string = (single_json + "\n") * chunk_size  
         encoded_chunk = chunk_string.encode('utf-8')  
         chunk_len = len(encoded_chunk)  
         for _ in range(loops): cpp_sum += _c_lib.fast_json_batch_parse(encoded_chunk, chunk_len)  
-    if remainder  
+    if remainder:  
         remainder_string = (single_json + "\n") * remainder  
         encoded_remainder = remainder_string.encode('utf-8')  
         cpp_sum += _c_lib.fast_json_batch_parse(encoded_remainder, len(encoded_remainder))  
