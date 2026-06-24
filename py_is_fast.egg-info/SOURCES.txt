@@ -1,5 +1,6 @@
 MANIFEST.in
 pyproject.toml
+py_is_fast/__init__.py
 py_is_fast/ttalkkak_json.dll
 py_is_fast.egg-info/PKG-INFO
 py_is_fast.egg-info/SOURCES.txt
