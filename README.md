@@ -32,7 +32,7 @@ To ensure the native C++ booster engine runs properly without runtime errors, yo
 Install the package directly from this GitHub repository using the following command in your terminal or Command Prompt (CMD):
 
 ```bash
-pip install https://github.com
+pip install https://github.com/hsketch6-sketch/py_is_fast-.git
 ```
 
 ---
